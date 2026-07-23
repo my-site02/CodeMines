@@ -1,81 +1,565 @@
-export interface Tool {
-     id: string;
-     name: string;
-     description: string;
-     category: string;
-     slug: string;
-     iconName: string;
-     isPremium?: boolean;
-     isTrending?: boolean;
-}
+import { Category, Tool, FAQItem, Testimonial } from "@/types";
 
-export const CATEGORIES = [
-     { id: "fin", name: "Financial Tools", slug: "/categories/financial-tools", description: "Calculators for equity, derivatives, and personal finance.", iconName: "TrendingUp", toolCount: 20, colorTheme: "from-emerald-500 to-teal-400" },
-     { id: "dev", name: "Developer Tools", slug: "/categories/developer-tools", description: "Formatters and utilities for web development.", iconName: "Terminal", toolCount: 10, colorTheme: "from-blue-600 to-cyan-400" },
-     { id: "creator", name: "Content Creator", slug: "/categories/content-creator", description: "YouTube and social media optimization.", iconName: "Video", toolCount: 10, colorTheme: "from-purple-500 to-pink-500" },
-     { id: "text", name: "Text Tools", slug: "/categories/text-tools", description: "Counters, formatters, and text generators.", iconName: "FileText", toolCount: 10, colorTheme: "from-amber-500 to-orange-400" },
-     { id: "seo", name: "SEO & Marketing", slug: "/categories/seo-tools", description: "Meta tags, sitemaps, and analytics.", iconName: "Search", toolCount: 10, colorTheme: "from-indigo-500 to-blue-500" },
-     { id: "ai", name: "AI & Productivity", slug: "/categories/ai-tools", description: "Advanced AI generators and automations.", iconName: "Bot", toolCount: 10, colorTheme: "from-rose-500 to-red-500" }
+export const CATEGORIES: Category[] = [
+     {
+          id: "dev",
+          name: "Developer Tools",
+          slug: "developer-tools",
+          description: "Visual animation builders, Wasm JSON validators, API mockers, and AST refactorers.",
+          iconName: "Code",
+          toolCount: 5,
+          colorTheme: "from-blue-600 to-cyan-500"
+     },
+     {
+          id: "creator",
+          name: "Content Creator Tools",
+          slug: "content-creator-tools",
+          description: "Thumbnail previewers, code snippet animators, audio separators, and short video repurposers.",
+          iconName: "Video",
+          toolCount: 5,
+          colorTheme: "from-purple-600 to-pink-500"
+     },
+     {
+          id: "analytics",
+          name: "Analytics Tools",
+          slug: "analytics-tools",
+          description: "Derivatives payoff diagrams, UTM campaign builders, SaaS unit economics, and churn predictors.",
+          iconName: "TrendingUp",
+          toolCount: 5,
+          colorTheme: "from-emerald-500 to-teal-400"
+     },
+     {
+          id: "business",
+          name: "Business Tools",
+          slug: "business-tools",
+          description: "PDF invoice generators, B2B lead scrapers, pricing simulators, and legal contract scanners.",
+          iconName: "Briefcase",
+          toolCount: 5,
+          colorTheme: "from-amber-500 to-orange-400"
+     },
+     {
+          id: "ai",
+          name: "AI Tools",
+          slug: "ai-tools",
+          description: "Prompt optimizers, text humanizers, LLM cost calculators, and red-teaming security suites.",
+          iconName: "Bot",
+          toolCount: 5,
+          colorTheme: "from-rose-500 to-red-500"
+     },
+     {
+          id: "productivity",
+          name: "Productivity Tools",
+          slug: "productivity-tools",
+          description: "Time zone visualizers, Markdown studio, audio actionizers, and process builders.",
+          iconName: "Zap",
+          toolCount: 5,
+          colorTheme: "from-indigo-500 to-blue-500"
+     },
+     {
+          id: "seo",
+          name: "SEO Tools",
+          slug: "seo-tools",
+          description: "JSON-LD schema generators, SERP previewers, robots.txt inspectors, and link visualizers.",
+          iconName: "Search",
+          toolCount: 5,
+          colorTheme: "from-cyan-500 to-blue-600"
+     },
+     {
+          id: "privacy",
+          name: "Privacy Tools",
+          slug: "privacy-tools",
+          description: "Browser-side PII scrubbers, EXIF strippers, local Wasm LLM clients, and key entropy analyzers.",
+          iconName: "Shield",
+          toolCount: 5,
+          colorTheme: "from-teal-400 to-emerald-600"
+     }
 ];
 
 export const MASTER_TOOLS_LIST: Tool[] = [
-     // Financial Tools
-     { id: "fin-1", name: "SIP Calculator", description: "Calculate mutual fund returns and wealth accumulation over time.", category: "financial-tools", slug: "/tools/sip-calculator", iconName: "LineChart", isPopular: true },
+     // 1. Developer Tools
      {
-          id: "fin-step-up",
-          name: "Step-Up SIP Calculator",
-          description: "Calculate mutual fund wealth projections with annual investment increases.",
-          category: "financial-tools",
-          slug: "/tools/step-up-sip-calculator",
-          iconName: "TrendingUp"
+          id: "dev-1",
+          name: "CSS Micro-Interaction & Animation Builder",
+          description: "Visual UI editor for generating pure CSS animations, progress bars, and geometric morphing effects.",
+          category: "developer-tools",
+          slug: "/tools/css-animation-builder",
+          iconName: "Sparkles",
+          tier: "free",
+          isPopular: true,
+          howToUse: [
+               "Select your desired animation effect from the variables menu.",
+               "Adjust the slider to increase or decrease the total duration of the animation loop.",
+               "Choose an easing curve (like Linear or Bouncy) to change the timing feel of the animation.",
+               "Click the 'Copy Code' button to copy the generated keyframes and CSS classes directly into your project."
+          ]
      },
      {
-          id: "fin-lumpsum",
-          name: "Lumpsum Calculator",
-          description: "Calculate future value for one-time capital investments.",
-          category: "financial-tools",
-          slug: "/tools/lumpsum-calculator",
-          iconName: "Calculator"
+          id: "dev-2",
+          name: "JSON Formatter, Beautifier & Schema Validator",
+          description: "Format, validate, and convert massive JSON payloads up to 100MB directly in your browser via Wasm.",
+          category: "developer-tools",
+          slug: "/tools/json-formatter-validator",
+          iconName: "FileJson",
+          tier: "free",
+          isPopular: true,
+          howToUse: [
+               "Paste your raw, unformatted, or minified JSON payload into the left input pane.",
+               "Click 'Beautify' to automatically indent and format the JSON for readability.",
+               "Click 'Minify' to strip all whitespace and compress the JSON for production use.",
+               "If there is a syntax error in your data, the validator will highlight the exact line and reason for failure."
+          ]
      },
      {
-          id: "fin-emi",
-          name: "EMI Calculator",
-          description: "Calculate monthly loan installments and interest breakdowns easily.",
-          category: "financial-tools",
-          slug: "/tools/emi-calculator",
-          iconName: "Calculator"
+          id: "dev-3",
+          name: "API Mock Server & Synthetic Data Generator",
+          description: "Instantly spin up realistic REST/GraphQL mock endpoints with customizable data types and latency simulation.",
+          category: "developer-tools",
+          slug: "/tools/api-mock-server",
+          iconName: "Server",
+          tier: "freemium",
+          isTrending: true,
+          howToUse: [
+               "Use the Schema Builder to define the exact keys your frontend expects.",
+               "Assign a data type to each key (e.g., UUID, Full Name, Email, or Date).",
+               "Set the number of rows you want to generate (up to 100).",
+               "Click Generate to instantly create a valid array of synthetic JSON data, or click 'Deploy to Cloud' to host it on a live URL."
+          ]
      },
      {
-          id: "fin-homeloan",
-          name: "Home Loan Calculator",
-          description: "Calculate housing loan EMIs, down payments, and interest breakdown.",
-          category: "financial-tools",
-          slug: "/tools/home-loan-calculator",
-          iconName: "Home"
+          id: "dev-4",
+          name: "Interactive Regex Tester & Visualizer",
+          description: "Real-time regular expression evaluation with visual syntax breakdown trees and natural language explainers.",
+          category: "developer-tools",
+          slug: "/tools/regex-tester-visualizer",
+          iconName: "Terminal",
+          tier: "free",
+          howToUse: [
+               "Type your Regular Expression pattern into the top input field.",
+               "Add any necessary flags (like 'g' for global or 'i' for case-insensitive) in the flags box.",
+               "Type or paste your test strings into the main editor window.",
+               "Watch the test string highlight your matches in real-time. Use the right sidebar to copy code snippets for your preferred language."
+          ]
      },
-     { id: "fin-2", name: "Options Payoff Calculator", description: "Visualize P&L for complex derivative strategies.", category: "financial-tools", slug: "/tools/options-payoff-calculator", iconName: "TrendingUp", isTrending: true },
-     { id: "fin-3", name: "Compound Interest Calculator", description: "Project long-term wealth compounding accurately.", category: "financial-tools", slug: "/tools/compound-interest", iconName: "Calculator" },
-     { id: "fin-4", name: "Position Size Calculator", description: "Determine exact equity exposure for risk management.", category: "financial-tools", slug: "/tools/position-size", iconName: "Shield", isPopular: true },
+     {
+          id: "dev-5",
+          name: "Legacy Codebase Refactorer AI",
+          description: "AI engine that ingests legacy code and refactors it into modern TypeScript, generating unit tests automatically.",
+          category: "developer-tools",
+          slug: "/tools/legacy-code-refactorer",
+          iconName: "Cpu",
+          tier: "premium",
+          badgeText: "AI Engine"
+     },
 
-     // Developer Tools
-     { id: "dev-1", name: "JSON Formatter", description: "Format, validate, and parse JSON data instantly.", category: "developer-tools", slug: "/tools/json-formatter", iconName: "Code", isPopular: true },
-     { id: "dev-2", name: "CSS Minifier", description: "Compress CSS code for faster web performance.", category: "developer-tools", slug: "/tools/css-minifier", iconName: "Terminal" },
-     { id: "dev-3", name: "CSS Wave Generator", description: "Create smooth, geometric CSS wave dividers.", category: "developer-tools", slug: "/tools/css-wave", iconName: "Sparkles", isTrending: true },
+     // 2. Content Creator Tools
+     {
+          id: "cre-1",
+          name: "YouTube Thumbnail A/B Previewer",
+          description: "Preview thumbnails and titles across YouTube desktop, mobile, and feed layouts in light and dark mode.",
+          category: "content-creator-tools",
+          slug: "/tools/youtube-thumbnail-previewer",
+          iconName: "Layout",
+          tier: "free",
+          howToUse: [
+               "Click the 'Replace Image' box on the left to upload your drafted thumbnail (16:9 ratio recommended).",
+               "Type your intended video title into the text box to see how it naturally breaks across multiple lines.",
+               "Adjust the channel name, views, and timestamp to replicate a real-world scenario.",
+               "Toggle between Light Mode and Dark Mode at the top to ensure your thumbnail maintains high contrast and visibility regardless of the viewer's device settings."
+          ],
+          isPopular: true
+     },
+     {
+          id: "cre-2",
+          name: "Cinematic Code Snippet Animator",
+          description: "Convert static code snippets into 4K 60fps animated typing videos for tutorials, Reels, and Shorts.",
+          category: "content-creator-tools",
+          slug: "/tools/code-snippet-animator",
+          iconName: "Video",
+          tier: "freemium",
+          howToUse: [
+               "Paste your raw code snippet into the editor pane on the left.",
+               "Select a syntax theme (e.g., Dracula or Monokai) and a background gradient to match your brand.",
+               "Use the padding slider to adjust how much breathing room your code has inside the canvas.",
+               "Click the 'Play Preview' button to see the typewriter animation in real-time.",
+               "To export the animation as a high-quality MP4 for your channel, click 'Render 4K Video' (Premium feature)."
+          ],
+          isTrending: true
+     },
+     {
+          id: "cre-3",
+          name: "Browser-Based Audio Stem Separator",
+          description: "Isolate vocals, drums, and background music tracks locally in your browser using WebGL audio processing.",
+          category: "content-creator-tools",
+          slug: "/tools/audio-stem-separator",
+          iconName: "Music",
+          howToUse: [
+               "Upload your MP3, WAV, or AAC file using the dropzone on the left (Max 10MB for free tier).",
+               "Click 'Separate Audio' to engage the local WebAssembly neural network processing engine.",
+               "Once extraction is complete, use the Studio Mixer on the right to solo or mute individual stems like Vocals, Drums, and Bass.",
+               "Adjust the sliders to create a custom mix and preview it in real-time.",
+               "To download the individual uncompressed WAV tracks for your video editor or DAW, click the download icon (Premium feature)."
+          ],
+          tier: "freemium"
+     },
+     {
+          id: "cre-4",
+          name: "AI Thumbnail CTR Heatmap Predictor",
+          description: "Computer vision analysis predicting click-through rates by highlighting visual focal points and contrast ratios.",
+          category: "content-creator-tools",
+          slug: "/tools/thumbnail-ctr-predictor",
+          iconName: "Eye",
+          tier: "premium"
+     },
+     {
+          id: "cre-5",
+          name: "Multi-Platform Short Video Repurposer",
+          description: "AI agent that cuts long video recordings into short-form Clips complete with dynamic captions.",
+          category: "content-creator-tools",
+          slug: "/tools/short-video-repurposer",
+          iconName: "Film",
+          tier: "premium"
+     },
 
-     // Content Creator
-     { id: "cre-1", name: "YouTube Title Generator", description: "Generate high-CTR, algorithm-friendly video titles.", category: "content-creator", slug: "/tools/youtube-title", iconName: "Video", isPopular: true },
-     { id: "cre-2", name: "YouTube Tags Generator", description: "Extract and generate SEO tags for maximum reach.", category: "content-creator", slug: "/tools/youtube-tags", iconName: "Hash", isTrending: true },
+     // 3. Analytics Tools
+     {
+          id: "ana-1",
+          name: "Options & Derivatives Payoff Diagram Visualizer",
+          description: "Interactive P&L graph for multi-leg options strategies with real-time Greeks and IV crush modeling.",
+          category: "analytics-tools",
+          slug: "/tools/options-payoff-visualizer",
+          iconName: "LineChart",
+          tier: "freemium",
+          isPopular: true,
+          isTrending: true
+     },
+     {
+          id: "ana-2",
+          name: "UTM Campaign Link Builder & Tracker",
+          description: "Standardize marketing parameters, shorten URLs instantly, and generate bulk tracking links via CSV.",
+          category: "analytics-tools",
+          slug: "/tools/utm-link-builder",
+          iconName: "Link",
+          tier: "free"
+     },
+     {
+          id: "ana-3",
+          name: "SaaS Metrics & Unit Economics Calculator",
+          description: "Interactive financial projections for MRR, LTV/CAC ratios, churn rates, and runway modeling.",
+          category: "analytics-tools",
+          slug: "/tools/saas-metrics-calculator",
+          iconName: "BarChart",
+          tier: "free"
+     },
+     {
+          id: "ana-4",
+          name: "Conversion Funnel Drop-off Simulator",
+          description: "Map customer drop-off across multi-stage funnels using Sankey diagrams to highlight revenue leakages.",
+          category: "analytics-tools",
+          slug: "/tools/conversion-funnel-simulator",
+          iconName: "Filter",
+          tier: "freemium"
+     },
+     {
+          id: "ana-5",
+          name: "Predictive AI Churn Risk Analyzer",
+          description: "Machine learning engine analyzing product-usage CSVs to identify accounts nearing cancellation.",
+          category: "analytics-tools",
+          slug: "/tools/ai-churn-risk-analyzer",
+          iconName: "Activity",
+          tier: "premium"
+     },
 
-     // AI Tools
-     { id: "ai-1", name: "AI Text Humanizer", description: "Convert robotic text into natural human writing.", category: "ai-tools", slug: "/tools/ai-humanizer", iconName: "Bot", isPremium: true, isTrending: true }
+     // 4. Business Tools
+     {
+          id: "biz-1",
+          name: "Professional PDF Invoice & Estimate Generator",
+          description: "Create branded, multi-currency invoices directly in browser with tax calculations and instant export.",
+          category: "business-tools",
+          slug: "/tools/pdf-invoice-generator",
+          iconName: "FileText",
+          tier: "free",
+          isRecent: true
+     },
+     {
+          id: "biz-2",
+          name: "B2B Niche Directory & Lead Data Scraper",
+          description: "Targeted cloud crawler aggregating verified corporate emails, social profiles, and decision-maker contact data.",
+          category: "business-tools",
+          slug: "/tools/b2b-lead-scraper",
+          iconName: "Users",
+          tier: "premium"
+     },
+     {
+          id: "biz-3",
+          name: "SaaS Tier Pricing & Margin Simulator",
+          description: "Model profitable pricing structures based on infrastructure overheads, API costs, and gross margins.",
+          category: "business-tools",
+          slug: "/tools/saas-pricing-simulator",
+          iconName: "DollarSign",
+          tier: "free"
+     },
+     {
+          id: "biz-4",
+          name: "AI Pitch Deck & Business Plan Auditor",
+          description: "Upload pitch decks for automated VC-grade evaluations covering TAM/SAM/SOM logic and risk factors.",
+          category: "business-tools",
+          slug: "/tools/ai-pitch-deck-auditor",
+          iconName: "Briefcase",
+          tier: "freemium"
+     },
+     {
+          id: "biz-5",
+          name: "Legal Contract AI Risk Scanner",
+          description: "Automated scanner flagging unfavorable clauses, liability traps, and non-standard terms in NDAs and vendor contracts.",
+          category: "business-tools",
+          slug: "/tools/legal-contract-scanner",
+          iconName: "FileCheck",
+          tier: "premium"
+     },
+
+     // 5. AI Tools
+     {
+          id: "ai-1",
+          name: "Advanced Prompt Optimizer & Framework Rewriter",
+          description: "Convert raw text into structured system prompts using Few-Shot and Chain-of-Thought techniques.",
+          category: "ai-tools",
+          slug: "/tools/prompt-optimizer-rewriter",
+          iconName: "Sparkles",
+          tier: "free",
+          isPopular: true
+     },
+     {
+          id: "ai-2",
+          name: "AI Text Humanizer & Tone Matcher",
+          description: "Rewrite artificial text into natural human copy tuned for specific domain voice guidelines.",
+          category: "ai-tools",
+          slug: "/tools/ai-text-humanizer",
+          iconName: "Bot",
+          tier: "freemium",
+          isTrending: true
+     },
+     {
+          id: "ai-3",
+          name: "Universal AI Model Cost & Latency Calculator",
+          description: "Compare real-time pricing per token, context windows, and latency benchmarks across OpenAI, Anthropic, and Google APIs.",
+          category: "ai-tools",
+          slug: "/tools/ai-model-cost-calculator",
+          iconName: "Calculator",
+          tier: "free",
+          isRecent: true
+     },
+     {
+          id: "ai-4",
+          name: "Autonomous Research Agent Sandbox",
+          description: "Multi-step web-browsing agent that compiles comprehensive research dossiers with verified live citations.",
+          category: "ai-tools",
+          slug: "/tools/autonomous-research-agent",
+          iconName: "Globe",
+          tier: "premium"
+     },
+     {
+          id: "ai-5",
+          name: "AI System Prompt Security & Injection Tester",
+          description: "Automated red-teaming security suite firing prompt injection attacks to verify LLM boundary integrity.",
+          category: "ai-tools",
+          slug: "/tools/prompt-security-tester",
+          iconName: "ShieldAlert",
+          tier: "premium"
+     },
+
+     // 6. Productivity Tools
+     {
+          id: "pro-1",
+          name: "World Clock & Time Zone Overlap Visualizer",
+          description: "Drag-and-drop workspace map for scheduling across global distributed engineering teams.",
+          category: "productivity-tools",
+          slug: "/tools/world-clock-timezone-visualizer",
+          iconName: "Clock",
+          tier: "free",
+          isRecent: true
+     },
+     {
+          id: "pro-2",
+          name: "Markdown to PDF/HTML Publishing Studio",
+          description: "In-browser Markdown editor featuring real-time preview, LaTeX equation formatting, and clean PDF rendering.",
+          category: "productivity-tools",
+          slug: "/tools/markdown-publishing-studio",
+          iconName: "Edit3",
+          tier: "free"
+     },
+     {
+          id: "pro-3",
+          name: "AI Context-Aware Meeting Actionizer",
+          description: "Transform meeting audio recordings into structured Jira tickets, decision logs, and follow-up emails.",
+          category: "productivity-tools",
+          slug: "/tools/meeting-actionizer",
+          iconName: "CheckSquare",
+          tier: "premium"
+     },
+     {
+          id: "pro-4",
+          name: "Pomodoro Focus Engine & Ambient Sound Studio",
+          description: "Minimalist timer paired with WebAudio-powered ambient noise generators operating entirely offline.",
+          category: "productivity-tools",
+          slug: "/tools/pomodoro-focus-engine",
+          iconName: "Zap",
+          tier: "free"
+     },
+     {
+          id: "pro-5",
+          name: "Automated SOP & Process Builder",
+          description: "Generate standardized operating procedure documents and workflow checklists from plain speech audio.",
+          category: "productivity-tools",
+          slug: "/tools/automated-sop-builder",
+          iconName: "List",
+          tier: "freemium"
+     },
+
+     // 7. SEO Tools
+     {
+          id: "seo-1",
+          name: "Schema Markup (JSON-LD) Generator & Tester",
+          description: "Form builder for creating validated Google-compliant structured data for Articles, FAQs, and Products.",
+          category: "seo-tools",
+          slug: "/tools/schema-markup-generator",
+          iconName: "Code",
+          tier: "free",
+          isPopular: true
+     },
+     {
+          id: "seo-2",
+          name: "SERP Preview & Meta Tag Optimizer",
+          description: "Simulate mobile and desktop search result listings while testing pixel-width truncation limits.",
+          category: "seo-tools",
+          slug: "/tools/serp-preview-optimizer",
+          iconName: "Search",
+          tier: "free"
+     },
+     {
+          id: "seo-3",
+          name: "Robots.txt & Sitemap Health Inspector",
+          description: "Inspect robots.txt crawl directives and XML sitemaps to catch indexation bugs before search crawlers do.",
+          category: "seo-tools",
+          slug: "/tools/sitemap-health-inspector",
+          iconName: "CheckCircle",
+          tier: "free"
+     },
+     {
+          id: "seo-4",
+          name: "Programmatic SEO Content Cluster Architect",
+          description: "Map out complete hub-and-spoke content architectures around target keywords for automated publishing.",
+          category: "seo-tools",
+          slug: "/tools/content-cluster-architect",
+          iconName: "Layers",
+          tier: "premium"
+     },
+     {
+          id: "seo-5",
+          name: "AI Internal Link Graph Visualizer",
+          description: "Crawl domains to construct visual internal link connectivity maps and identify orphan pages.",
+          category: "seo-tools",
+          slug: "/tools/internal-link-visualizer",
+          iconName: "Share2",
+          tier: "freemium"
+     },
+
+     // 8. Privacy Tools
+     {
+          id: "pri-1",
+          name: "Browser-Side PII Data Scrubber",
+          description: "Strip names, phone numbers, credit cards, and API keys from raw text completely offline using local regex engines.",
+          category: "privacy-tools",
+          slug: "/tools/pii-data-scrubber",
+          iconName: "Shield",
+          tier: "free",
+          isPopular: true
+     },
+     {
+          id: "pri-2",
+          name: "Image EXIF & Metadata Stripper",
+          description: "Remove GPS coordinates, camera hardware details, and timestamps from photos via WebAssembly.",
+          category: "privacy-tools",
+          slug: "/tools/exif-metadata-stripper",
+          iconName: "Image",
+          tier: "free",
+          isRecent: true
+     },
+     {
+          id: "pri-3",
+          name: "Local WebAssembly LLM Chat Interface",
+          description: "Run small quantized AI models directly inside your browser via WebGPU with zero network calls.",
+          category: "privacy-tools",
+          slug: "/tools/local-wasm-llm-chat",
+          iconName: "Cpu",
+          tier: "premium"
+     },
+     {
+          id: "pri-4",
+          name: "Password & API Key Entropy Analyzer",
+          description: "Evaluate password mathematical entropy and estimate brute-force cracking resistance completely client-side.",
+          category: "privacy-tools",
+          slug: "/tools/password-entropy-analyzer",
+          iconName: "Key",
+          tier: "free"
+     },
+     {
+          id: "pri-5",
+          name: "Disposable Email & Webhook Tester",
+          description: "Instantly create temporary inbox addresses and test HTTP webhook payloads in real-time.",
+          category: "privacy-tools",
+          slug: "/tools/disposable-email-webhook",
+          iconName: "Inbox",
+          tier: "freemium"
+     }
 ];
 
-export const POPULAR_TOOLS = MASTER_TOOLS_LIST.filter(tool => tool.isPopular);
-export const TRENDING_TOOLS = MASTER_TOOLS_LIST.filter(tool => tool.isTrending);
+export const POPULAR_TOOLS = MASTER_TOOLS_LIST.filter(t => t.isPopular);
+export const TRENDING_TOOLS = MASTER_TOOLS_LIST.filter(t => t.isTrending);
+export const RECENT_TOOLS = MASTER_TOOLS_LIST.filter(t => t.isRecent);
+export const PREMIUM_TOOLS = MASTER_TOOLS_LIST.filter(t => t.tier === "premium");
 
-// Keep your existing FAQS here...
-export const FAQS = [
-     { question: "Are the standard tools completely free?", answer: "Yes, our core library of utilities is 100% free to use." },
-     { question: "Is my data secure?", answer: "All standard tools execute locally in your browser. We do not store your inputs." },
-     { question: "What is included in Premium?", answer: "Premium unlocks heavy-duty AI processing, OCR, and unlimited API access." }
+export const FAQS: FAQItem[] = [
+     {
+          question: "Are the standard online tools on CodeMines completely free?",
+          answer: "Yes, 100% of our core tools marked with the Green Free badge operate entirely in your browser without requiring account creation or subscription fees."
+     },
+     {
+          question: "Is my input data safe and private?",
+          answer: "Our client-side tools run processing locally on your device via modern JavaScript and WebAssembly (Wasm). Your sensitive code, JSON data, and documents never leave your browser."
+     },
+     {
+          question: "What extra capabilities are unlocked with Premium?",
+          answer: "Premium subscriptions grant access to server-side AI processing engines, autonomous web research agents, 4K video rendering, and heavy cloud automation suites."
+     },
+     {
+          question: "Can I request new developer or creator tools?",
+          answer: "Yes! CodeMines is constantly expanding. You can submit tool ideas directly through our community channel or request specific features via our feedback modal."
+     }
+];
+
+export const TESTIMONIALS: Testimonial[] = [
+     {
+          id: "1",
+          name: "Alex Rivera",
+          role: "Senior Full Stack Engineer",
+          company: "DevScale",
+          content: "The client-side Wasm JSON formatter and PII Scrubber have become non-negotiable tools in my daily workflow. It's blistering fast.",
+          avatarUrl: "/avatars/alex.jpg"
+     },
+     {
+          id: "2",
+          name: "Sarah Chen",
+          role: "Tech Content Creator",
+          company: "CodeMines Media",
+          content: "The Cinematic Code Snippet Animator allows me to turn plain code blocks into crisp 60fps video clips for YouTube Shorts in seconds.",
+          avatarUrl: "/avatars/sarah.jpg"
+     },
+     {
+          id: "3",
+          name: "Marcus Vance",
+          role: "Equity Derivatives Trader",
+          company: "Apex Capital",
+          content: "Having instant access to clean options payoff diagrams and Greeks visualizers without bloated enterprise software is a game-changer.",
+          avatarUrl: "/avatars/marcus.jpg"
+     }
 ];

@@ -1,115 +1,87 @@
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
+"use client";
+
 import { MASTER_TOOLS_LIST } from "@/constants";
-import Link from "next/link";
-import { ChevronRight, Settings } from "lucide-react";
-import SipCalculator from "@/components/tools/SipCalculator";
-import StepUpSipCalculator from "@/components/tools/StepUpSipCalculator";
-import LumpsumCalculator from "@/components/tools/LumpsumCalculator";
-import EmiCalculator from "@/components/tools/EmiCalculator";
-import HomeLoanCalculator from "@/components/tools/HomeLoanCalculator";
+import { notFound } from "next/navigation";
+import { BookOpen, Info } from "lucide-react";
+import { use } from "react";
 
-// 1. In the newest Next.js, params is a Promise
-interface Props {
-     params: Promise<{
-          slug: string;
-     }>;
-}
+// Tool Imports
+import CssAnimationBuilder from "@/components/tools/CssAnimationBuilder";
+import JsonFormatterValidator from "@/components/tools/JsonFormatterValidator";
+import ApiMockServer from "@/components/tools/ApiMockServer";
+import RegexTester from "@/components/tools/RegexTester";
+import YouTubeThumbnailPreviewer from "@/components/tools/YouTubeThumbnailPreviewer";
+import CodeSnippetAnimator from "@/components/tools/CodeSnippetAnimator";
+import AudioStemSeparator from "@/components/tools/AudioStemSeparator";
 
-// 2. Dynamically Generate SEO Metadata based on the URL slug
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-     // AWAIT the params before destructuring
-     const { slug } = await params;
+export default function ToolPage({ params }: { params: Promise<{ slug: string }> }) {
+     // Unwrap the params Promise safely for Next.js 15
+     const { slug } = use(params);
 
-     // Find the tool in our database based on the URL
-     const tool = MASTER_TOOLS_LIST.find((t) => t.slug === slug);
+     // Find the exact tool from the database based on the unwrapped slug
+     const tool = MASTER_TOOLS_LIST.find(t => t.slug === `/tools/${slug}`);
 
-     // If we haven't built the tool yet, provide fallback SEO
+     // If someone types a random URL, show the 404 page
      if (!tool) {
-          const fallbackTitle = slug.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-          return {
-               title: `${fallbackTitle} | CodeMines Tools`,
-               description: `Free online ${fallbackTitle} utility on CodeMines.`,
-          };
+          return notFound();
      }
 
-     // Return the exact SEO for the specific tool
-     return {
-          title: `${tool.name} | CodeMines`,
-          description: tool.description,
-          alternates: {
-               canonical: `https://codemines.com/tools/${slug}`,
-          }
-     };
-}
-
-// 3. The Main Page Component must be an async function
-export default async function DynamicToolPage({ params }: Props) {
-     // AWAIT the params here as well
-     const { slug } = await params;
-
-     // Format the slug for display purposes
-     const formattedName = slug.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-
      return (
-          <div className="w-full min-h-screen py-12 px-4 flex flex-col items-center relative overflow-hidden">
+          <div className="w-full min-h-screen bg-[#090d16] pt-24 pb-20 px-4">
+               <div className="max-w-7xl mx-auto flex flex-col gap-10">
 
-               {/* Subtle Background Glow */}
-               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none -z-10" />
-
-               <div className="max-w-5xl w-full">
-
-                    {/* Breadcrumb Navigation */}
-                    <nav className="flex items-center gap-2 text-sm text-gray-500 mb-10 font-medium">
-                         <Link href="/" className="hover:text-white transition-colors">Home</Link>
-                         <ChevronRight size={14} />
-                         <Link href="/tools" className="hover:text-white transition-colors">Tools</Link>
-                         <ChevronRight size={14} />
-                         <span className="text-blue-400 capitalize">{formattedName}</span>
-                    </nav>
-
-                    {/* Master Tool Header */}
-                    <div className="mb-10 border-b border-gray-800/50 pb-10">
-                         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold mb-6 uppercase tracking-widest">
-                              <Settings size={14} /> CodeMines Utility
-                         </div>
-                         <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight capitalize">
-                              {formattedName}
+                    {/* 1. Global Tool Header (Title & About) */}
+                    <div className="text-center max-w-3xl mx-auto mt-8 mb-4">
+                         <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">
+                              {tool.name}
                          </h1>
-                         <p className="text-gray-400 text-lg md:text-xl max-w-2xl leading-relaxed">
-                              Financial Tools – Smart Calculators for Better Money Management                         </p>
+                         <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 inline-flex items-start gap-4 text-left">
+                              <Info className="text-blue-400 shrink-0 mt-1" size={24} />
+                              <p className="text-base md:text-lg text-gray-300 leading-relaxed">
+                                   {tool.description}
+                              </p>
+                         </div>
                     </div>
 
-                    {/* The Injection Zone */}
-                    <div className="bg-gray-900/40 backdrop-blur-md border border-gray-800 rounded-3xl p-6 md:p-10 shadow-2xl min-h-[400px] flex items-center justify-center">
-                         <div className="w-full">
-                              {slug === "sip-calculator" && <SipCalculator />}
-                              {slug === "step-up-sip-calculator" && <StepUpSipCalculator />}
-                              {slug === "lumpsum-calculator" && <LumpsumCalculator />}
-                              {slug === "emi-calculator" && <EmiCalculator />}
-                              {slug === "home-loan-calculator" && <HomeLoanCalculator />}
+                    {/* 2. The Interactive Tool Injection Zone */}
+                    <div className="w-full">
+                         {slug === "css-animation-builder" && <CssAnimationBuilder />}
+                         {slug === "json-formatter-validator" && <JsonFormatterValidator />}
+                         {slug === "api-mock-server" && <ApiMockServer />}
+                         {slug === "regex-tester-visualizer" && <RegexTester />}
+                         {slug === "youtube-thumbnail-previewer" && <YouTubeThumbnailPreviewer />}
+                         {slug === "code-snippet-animator" && <CodeSnippetAnimator />}
+                         {slug === "audio-stem-separator" && <AudioStemSeparator />}
+                    </div>
 
-                              {/* Fallback if a tool slug doesn't exist yet */}
-                              {!["sip-calculator", "step-up-sip-calculator"].includes(slug) && (
-                                   <div className="bg-gray-900/40 backdrop-blur-md border border-gray-800 rounded-3xl p-10 text-center">
-                                        <h2 className="text-xl text-gray-500 font-mono">
-                                             Tool in development: <span className="text-blue-400">{slug}</span>
-                                        </h2>
-                                   </div>
+                    {/* 3. Dynamic "How to Use" Section */}
+                    <div className="max-w-4xl mx-auto w-full bg-gray-900/40 border border-gray-800 rounded-3xl p-8 md:p-10 shadow-xl mt-12">
+                         <div className="flex items-center gap-3 mb-8">
+                              <div className="w-10 h-10 bg-blue-500/10 rounded-xl flex items-center justify-center text-blue-400 border border-blue-500/20">
+                                   <BookOpen size={20} />
+                              </div>
+                              <h2 className="text-2xl font-bold text-white">How to use the {tool.name}</h2>
+                         </div>
+
+                         <div className="space-y-6">
+                              {tool.howToUse ? (
+                                   tool.howToUse.map((step, index) => (
+                                        <div key={index} className="flex gap-4">
+                                             <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-800 border border-gray-700 flex items-center justify-center text-sm font-bold text-gray-400">
+                                                  {index + 1}
+                                             </div>
+                                             <p className="text-gray-300 pt-1 leading-relaxed">{step}</p>
+                                        </div>
+                                   ))
+                              ) : (
+                                   <p className="text-gray-500 italic">
+                                        Step-by-step instructions for this tool will be added shortly. The interface is designed to be intuitive and self-explanatory.
+                                   </p>
                               )}
                          </div>
                     </div>
 
-                    {/* Dynamic SEO Article / FAQ Section */}
-                    <div className="mt-20 border-t border-gray-800/50 pt-16">
-                         <h3 className="text-2xl font-bold text-white mb-6">About this Tool</h3>
-                         <div className="bg-gray-900/20 border border-gray-800/50 rounded-2xl p-8 h-48 flex items-center justify-center">
-                              <span className="text-gray-600 font-mono">
-                                   Plan, calculate, and manage your finances with our free online financial tools. From SIP, EMI, loans, taxes, and investments to budgeting, retirement, and currency conversion, get fast, accurate results to make smarter financial decisions.                              </span>
-                         </div>
-                    </div>
-
                </div>
-          </div >
+          </div>
      );
 }
