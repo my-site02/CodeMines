@@ -39,7 +39,7 @@ export default function Footer() {
                                    </span>
                               </Link>
                               <p className="text-gray-400 text-sm mb-6 max-w-xs leading-relaxed">
-                                   The ultimate all-in-one platform providing 500+ premium tools for developers, traders, and content creators.
+                                   The ultimate all-in-one platform providing 50+ premium tools for developers, traders, and content creators.
                               </p>
                               <div className="flex items-center gap-4 text-gray-500">
                                    <Link href="#" className="hover:text-white transition-colors" aria-label="Twitter"><TwitterIcon /></Link>
