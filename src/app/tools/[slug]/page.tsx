@@ -13,6 +13,12 @@ import RegexTester from "@/components/tools/RegexTester";
 import YouTubeThumbnailPreviewer from "@/components/tools/YouTubeThumbnailPreviewer";
 import CodeSnippetAnimator from "@/components/tools/CodeSnippetAnimator";
 import AudioStemSeparator from "@/components/tools/AudioStemSeparator";
+import OptionsPayoffVisualizer from "@/components/tools/OptionsPayoffVisualizer";
+import OptionStrategyBuilder from "@/components/tools/OptionStrategyBuilder";
+import TradeJournalAnalyzer from "@/components/tools/TradeJournalAnalyzer";
+import UtmLinkBuilder from "@/components/tools/UtmLinkBuilder";
+import PositionSizeCalculator from "@/components/tools/PositionSizeCalculator";
+import SaasMetricsCalculator from "@/components/tools/SaasMetricsCalculator";
 
 export default function ToolPage({ params }: { params: Promise<{ slug: string }> }) {
      // Unwrap the params Promise safely for Next.js 15
@@ -52,6 +58,12 @@ export default function ToolPage({ params }: { params: Promise<{ slug: string }>
                          {slug === "youtube-thumbnail-previewer" && <YouTubeThumbnailPreviewer />}
                          {slug === "code-snippet-animator" && <CodeSnippetAnimator />}
                          {slug === "audio-stem-separator" && <AudioStemSeparator />}
+                         {slug === "options-payoff-visualizer" && <OptionsPayoffVisualizer />}
+                         {slug === "option-strategy-builder" && <OptionStrategyBuilder />}
+                         {slug === "trade-journal-analyzer" && <TradeJournalAnalyzer />}
+                         {slug === "utm-link-builder" && <UtmLinkBuilder />}
+                         {slug === "position-size-calculator" && <PositionSizeCalculator />}
+                         {slug === "saas-metrics-calculator" && <SaasMetricsCalculator />}
                     </div>
 
                     {/* 3. Dynamic "How to Use" Section */}

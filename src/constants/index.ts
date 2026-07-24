@@ -222,6 +222,21 @@ export const MASTER_TOOLS_LIST: Tool[] = [
 
      // 3. Analytics Tools
      {
+          id: "ana-0", // Adjust ID as needed based on your list
+          name: "Position Sizing & Risk Management Calculator",
+          description: "Mathematically calculate the exact quantity of shares or lots to buy based on your strict risk limits.",
+          category: "analytics-tools",
+          slug: "/tools/position-size-calculator",
+          iconName: "Calculator",
+          tier: "free",
+          howToUse: [
+               "Enter your total available account capital.",
+               "Input your maximum Risk Per Trade percentage (keeping this between 1% and 2% is highly recommended).",
+               "Enter your exact planned Entry Price and strict Stop Loss Price.",
+               "The tool instantly calculates the exact number of shares/lots you can buy without violating your maximum risk threshold."
+          ]
+     },
+     {
           id: "ana-1",
           name: "Options & Derivatives Payoff Diagram Visualizer",
           description: "Interactive P&L graph for multi-leg options strategies with real-time Greeks and IV crush modeling.",
@@ -230,6 +245,12 @@ export const MASTER_TOOLS_LIST: Tool[] = [
           iconName: "LineChart",
           tier: "freemium",
           isPopular: true,
+          howToUse: [
+               "Set the current Spot Price of the underlying asset at the top of the Strategy Builder.",
+               "Use the Leg builder to add Long/Short Calls or Puts to your position.",
+               "Input the specific Strike price and Premium paid/collected for each leg.",
+               "Watch the custom SVG chart instantly draw your profit/loss zones and calculate your absolute maximum risk and reward at expiration."
+          ],
           isTrending: true
      },
      {
@@ -239,6 +260,13 @@ export const MASTER_TOOLS_LIST: Tool[] = [
           category: "analytics-tools",
           slug: "/tools/utm-link-builder",
           iconName: "Link",
+          howToUse: [
+               "Paste the destination URL of your landing page into the Base URL field.",
+               "Fill out the mandatory Source (e.g., youtube) and Medium (e.g., social) fields to classify the traffic.",
+               "Add optional parameters like Campaign Name, Term, or Content to granularly track A/B tests or specific keywords.",
+               "Click 'Copy Tracking URL' to instantly copy the perfectly formatted link to your clipboard.",
+               "Your copied links will automatically be saved in the Recent Links ledger below for the duration of your session."
+          ],
           tier: "free"
      },
      {
@@ -248,6 +276,12 @@ export const MASTER_TOOLS_LIST: Tool[] = [
           category: "analytics-tools",
           slug: "/tools/saas-metrics-calculator",
           iconName: "BarChart",
+          howToUse: [
+               "Enter your Average Revenue Per User (ARPU) and Gross Margin percentage.",
+               "Input your Monthly Churn Rate (the percentage of users who cancel each month).",
+               "Enter your fully-loaded Customer Acquisition Cost (CAC).",
+               "The dashboard instantly calculates your LTV:CAC Ratio, rendering a visual health check on your business model."
+          ],
           tier: "free"
      },
      {
@@ -267,6 +301,21 @@ export const MASTER_TOOLS_LIST: Tool[] = [
           slug: "/tools/ai-churn-risk-analyzer",
           iconName: "Activity",
           tier: "premium"
+     },
+     {
+          id: "ana-6",
+          name: "Algorithmic Trade Journal & Win-Rate Analyzer",
+          description: "Log daily trades, track equity curve progression, and mathematically analyze your risk-reward ratio and profit factor.",
+          category: "analytics-tools",
+          slug: "/tools/trade-journal-analyzer",
+          iconName: "BookOpen",
+          tier: "free",
+          howToUse: [
+               "Use the left panel to log a completed trade. Ensure you input the correct Direction (Long/Short), Entry Price, Exit Price, and Quantity.",
+               "Click 'Save Trade' to add it to your ledger.",
+               "Watch the top metrics instantly recalculate your cumulative Net P&L, Win Rate, Profit Factor, and Risk/Reward ratio.",
+               "The Equity Curve chart will automatically map your portfolio's peaks and drawdowns over time as you add more trades."
+          ]
      },
 
      // 4. Business Tools
